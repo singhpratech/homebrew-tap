@@ -31,7 +31,7 @@ jobs:
       UPSTREAM: singhpratech/gpuviewer
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v4
 
       - name: Unit-test the bump script
         run: python3 -I -m unittest discover -s .github/scripts -p 'test_*.py'
@@ -95,7 +95,7 @@ jobs:
           brew test singhpratech/tap/gpuviewer
 
       # Commits are authored as the tap owner's GitHub noreply identity (the owner's
-      # standing authorship rule for every commit in his repositories) and pushed with
+      # standing authorship rule for every commit in their repositories) and pushed with
       # this repository's own GITHUB_TOKEN.
       - name: Commit and push
         if: steps.check.outputs.bump == 'true'
