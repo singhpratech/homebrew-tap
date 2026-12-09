@@ -1,7 +1,6 @@
 class Gpuviewer < Formula
   desc "GPU task manager that remembers: history, narrated events, per-process telemetry"
   homepage "https://github.com/singhpratech/gpuviewer"
-  version "0.2.2"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
