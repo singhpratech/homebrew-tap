@@ -1,0 +1,26 @@
+name: test formula
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/singhpratech"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/singhpratech/homebrew-tap"
+      - name: Audit
+        run: brew audit --strict --formula singhpratech/tap/gpuviewer
+      - name: Install
+        run: brew install --formula singhpratech/tap/gpuviewer
+      - name: Test
+        run: brew test singhpratech/tap/gpuviewer
