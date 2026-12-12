@@ -7,21 +7,21 @@ class Gpuviewer < Formula
   # SHA256SUMS-<target> assets; keep exactly one url + sha256 pair per platform block.
   on_macos do
     on_arm do
-      url "https://github.com/singhpratech/gpuviewer/releases/download/v0.2.2/gpuviewer-0.2.2-aarch64-apple-darwin.tar.gz"
-      sha256 "e5b479e8754bcf4b2a5abb2c58c609df7361a843b27544726f6fbafa10dd6a08"
+      url "https://github.com/singhpratech/gpuviewer/releases/download/v0.3.0/gpuviewer-0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "f452c9b34c2541da75c1093571db7b6d731fedaa7bac07075384bc28b653f385"
     end
     on_intel do
       # No Intel macOS binary is published: gpuviewer's macOS backend targets Apple Silicon.
-      url "https://github.com/singhpratech/gpuviewer/archive/refs/tags/v0.2.2.tar.gz"
-      sha256 "4d5cc35fd7569dd8ff30a92707d9ed22817c3e088638abc7f88930832b50e8ad"
+      url "https://github.com/singhpratech/gpuviewer/archive/refs/tags/v0.3.0.tar.gz"
+      sha256 "6d9210cd665ad078649bc5b2b05898bc5ccc901b370803e9b3503c49e78a214d"
       depends_on "rust" => :build
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/singhpratech/gpuviewer/releases/download/v0.2.2/gpuviewer-0.2.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a9ea11507efe6c96122e98b55c1ea42efd21eac331f715f49c70524bdc2cc20f"
+      url "https://github.com/singhpratech/gpuviewer/releases/download/v0.3.0/gpuviewer-0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "71c888a413113cec4796d1d384242c9b2934e33bbd6ea88fbb89662fb28df6ee"
     end
   end
 
